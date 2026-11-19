@@ -181,7 +181,7 @@ void UVFDMSteppableComponent::TickBackward_Implementation(float Time)
             {
                 if (!UVFGeometryFunctions::ReturnVFDMComp(this))
                 {
-                    VF_LOG(Error, TEXT("%s: fails to ReturnComp."), __FUNCTIONW__);
+                    VF_LOG(Error, TEXT("%s: fails to ReturnComp."), ANSI_TO_TCHAR(__FUNCTION__));
                 }
             }
 

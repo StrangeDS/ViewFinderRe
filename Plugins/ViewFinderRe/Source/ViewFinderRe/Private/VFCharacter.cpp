@@ -77,7 +77,7 @@ void AVFCharacter::BeginPlay()
 
 	if (!GetStepsRecorder())
 	{
-		VF_LOG(Error, TEXT("%s invalid StepsRecorder."), __FUNCTIONW__);
+		VF_LOG(Error, TEXT("%s invalid StepsRecorder."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 	Steps.Reserve(UVFStepsRecorderWorldSubsystem::GetSizeRecommended());
@@ -114,12 +114,12 @@ void AVFCharacter::PossessedBy(AController *NewController)
 	PlayerController = Cast<APlayerController>(Controller);
 	if (!IsValid(PlayerController))
 	{
-		VF_LOG(Warning, TEXT("%s: PlayerController is invalid."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s: PlayerController is invalid."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 	if (!IsValid(PlayerController->GetLocalPlayer()))
 	{
-		VF_LOG(Warning, TEXT("%s: GetLocalPlayer is invalid."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s: GetLocalPlayer is invalid."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 

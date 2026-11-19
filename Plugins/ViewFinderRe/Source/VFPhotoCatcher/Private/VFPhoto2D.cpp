@@ -91,7 +91,7 @@ void AVFPhoto2D::SetPhoto(UVFPhotoCaptureComponent *PhotoCapture)
 	}
 	else
 	{
-		VF_LOG(Warning, TEXT("%s  has no MaterialInstance."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s  has no MaterialInstance."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 }
@@ -139,7 +139,7 @@ void AVFPhoto2D::CopyPhoto3D(UObject *Sender)
 {
 	if (!IsValid(Photo3D))
 	{
-		VF_LOG(Warning, TEXT("%s invalid Photo3D."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s invalid Photo3D."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 
@@ -152,7 +152,7 @@ void AVFPhoto2D::CopyPhoto3D(UObject *Sender)
 	auto Catcher = Cast<AVFPhotoCatcher>(Sender);
 	if (!IsValid(Catcher))
 	{
-		VF_LOG(Warning, TEXT("%s invalid Catcher."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s invalid Catcher."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 	if (Catcher->HasAnyLens())
@@ -222,7 +222,7 @@ void AVFPhoto2D::CopyRecursivePhoto3D(UObject *Sender)
 	auto Photo3DOuter = Cast<AVFPhoto3D>(Sender);
 	if (!IsValid(Photo3DOuter))
 	{
-		VF_LOG(Warning, TEXT("%s invalid Photo3D."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s invalid Photo3D."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 

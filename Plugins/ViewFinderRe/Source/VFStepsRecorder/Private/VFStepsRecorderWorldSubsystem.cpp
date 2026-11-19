@@ -77,14 +77,14 @@ void UVFStepsRecorderWorldSubsystem::SubmitStep(UObject *Sender, FVFStepInfo Inf
 {
     if (!IsValid(Sender))
     {
-        VF_LOG(Error, TEXT("%s: Sender is null or pending kill"), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s: Sender is null or pending kill"), ANSI_TO_TCHAR(__FUNCTION__));
         return;
     }
 
     if (!Sender->Implements<UVFStepsRecordInterface>())
     {
         VF_LOG(Error, TEXT("%s: invliad Sender(%s) in %s."),
-               __FUNCTIONW__,
+               ANSI_TO_TCHAR(__FUNCTION__),
                *Sender->GetName(),
                *Sender->GetOutermost()->GetName());
         return;
@@ -160,10 +160,10 @@ void UVFStepsRecorderWorldSubsystem::TickBackward(float DeltaTime)
         bool handled = IVFStepsRecordInterface::Execute_StepBack(Info.Sender, Info);
         if (!handled)
         {
-            UE_LOG(
-                LogTemp,
+            VF_LOG(
                 Warning,
-                TEXT("UVFStepsRecorderWorldSubsystem::TickBackward(): StepInfo(%s) from %s does not get handled"),
+                TEXT("%s: StepInfo(%s) from %s does not get handled"),
+                ANSI_TO_TCHAR(__FUNCTION__),
                 *Info.Info,
                 *Info.Sender->GetName());
         }
@@ -222,13 +222,13 @@ void UVFStepsRecorderWorldSubsystem::UnrecordTransform(
 
     if (!TransformRecorderMap.Contains(Channel))
     {
-        VF_LOG(Error, TEXT("%s invalid channel."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s invalid channel."), ANSI_TO_TCHAR(__FUNCTION__));
         return;
     }
 
     if (!TransformRecorderMap[Channel]->IsBegingRecorded(Component))
     {
-        VF_LOG(Error, TEXT("%s Comp is not being Recorded."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s Comp is not being Recorded."), ANSI_TO_TCHAR(__FUNCTION__));
         return;
     }
     TransformRecorderMap[Channel]->RemoveFromRecord(Component);
@@ -377,6 +377,6 @@ UVFStepsRecorderWorldSubsystem *UVFStepsRecorderWorldSubsystem::GetStepsRecorder
         }
     }
 
-    VF_LOG(Warning, TEXT("%s should only be called in runtime."), __FUNCTIONW__);
+    VF_LOG(Warning, TEXT("%s should only be called in runtime."), ANSI_TO_TCHAR(__FUNCTION__));
     return nullptr;
 }

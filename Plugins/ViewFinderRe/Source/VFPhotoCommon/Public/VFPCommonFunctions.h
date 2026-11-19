@@ -83,7 +83,7 @@ inline void UVFPCommonFunctions::GetCompsToHelpersMapping(
 		}
 		default:
 		{
-			VF_LOG(Warning, TEXT("%s doesn't handle HelperGetting."), __FUNCTIONW__);
+			VF_LOG(Warning, TEXT("%s doesn't handle HelperGetting."), ANSI_TO_TCHAR(__FUNCTION__));
 			break;
 		}
 		}

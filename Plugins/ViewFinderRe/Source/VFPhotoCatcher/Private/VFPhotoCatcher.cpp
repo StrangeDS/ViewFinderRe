@@ -421,7 +421,7 @@ void AVFPhotoCatcher::DrawABackgroundPlaneInEditor()
 	UWorld *World = GetWorld();
 	if (World->WorldType != EWorldType::Editor)
 	{
-		VF_LOG(Error, TEXT("%s is only called in editor."), __FUNCTIONW__);
+		VF_LOG(Error, TEXT("%s is only called in editor."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 
@@ -448,7 +448,7 @@ void AVFPhotoCatcher::EnableScreen(const bool &Enabled)
 {
 	if (!GetScreenMID())
 	{
-		VF_LOG(Error, TEXT("%s invalid ScreenMID."), __FUNCTIONW__);
+		VF_LOG(Error, TEXT("%s invalid ScreenMID."), ANSI_TO_TCHAR(__FUNCTION__));
 	}
 
 	if (Enabled)

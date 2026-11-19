@@ -18,7 +18,7 @@ enum class EVFStencilRule : uint8
 	MAX
 };
 
-UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
+UCLASS(ClassGroup = (ViewFinder), meta = (BlueprintSpawnableComponent))
 class VFPHOTOCATCHER_API UVFPostProcessComponent : public UActorComponent
 {
 	GENERATED_BODY()

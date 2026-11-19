@@ -326,7 +326,7 @@ void UVFDynamicMeshComponent::ReplaceMeshForComponentInEditor()
 
     auto Source = Cast<UPrimitiveComponent>(GetAttachParent());
     if (!IsValid(Source))
-        VF_LOG(Error, TEXT("%s GetAttachParent() is not a UPrimitiveComponent."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s GetAttachParent() is not a UPrimitiveComponent."), ANSI_TO_TCHAR(__FUNCTION__));
 
     Modify();
     SourceComponent = Source;
@@ -345,7 +345,7 @@ void UVFDynamicMeshComponent::RestoreSourceComponentInEditor()
         auto Source = Cast<UPrimitiveComponent>(GetAttachParent());
         if (!IsValid(Source))
         {
-            VF_LOG(Error, TEXT("%s GetAttachParent() is not a UPrimitiveComponent."), __FUNCTIONW__);
+            VF_LOG(Error, TEXT("%s GetAttachParent() is not a UPrimitiveComponent."), ANSI_TO_TCHAR(__FUNCTION__));
             return;
         }
         SourceComponent = Source;

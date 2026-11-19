@@ -210,7 +210,7 @@ void UVFPhotoCaptureComponent::DrawOnTexture2D(UTexture2D *Texture2D)
 	}
 	else
 	{
-		VF_LOG(Error, TEXT("%s Unimplemented EPixelFormat."), __FUNCTIONW__);
+		VF_LOG(Error, TEXT("%s Unimplemented EPixelFormat."), ANSI_TO_TCHAR(__FUNCTION__));
 	}
 
 	Texture2D->UpdateResource();

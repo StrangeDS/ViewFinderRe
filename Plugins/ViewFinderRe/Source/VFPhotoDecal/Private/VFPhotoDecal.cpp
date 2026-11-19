@@ -152,7 +152,7 @@ void AVFPhotoDecal::SetManagedActorsEnabled(bool Enabled)
 {
     if (ManagedActors.IsEmpty())
     {
-        VF_LOG(Warning, TEXT("%s: No Actors has been managed."), __FUNCTIONW__);
+        VF_LOG(Warning, TEXT("%s: No Actors has been managed."), ANSI_TO_TCHAR(__FUNCTION__));
     }
 
     if (!Enabled)
@@ -165,7 +165,7 @@ void AVFPhotoDecal::SetManagedActorsEnabled(bool Enabled)
         if (!IsValid(Actor))
         {
             VF_LOG(Error, TEXT("%s: Invalid Actor in ManagedActors in %s."),
-                   __FUNCTIONW__, *GetOutermostObject()->GetName());
+                   ANSI_TO_TCHAR(__FUNCTION__), *GetOutermostObject()->GetName());
             continue;
         }
         Actor->SetActorHiddenInGame(!Enabled);
@@ -191,7 +191,7 @@ void AVFPhotoDecal::SetManagedActorsEnabled(bool Enabled)
     {
         for (auto &[Comp, Props] : PropsMap)
         {
-            if (ensureMsgf(IsValid(Comp), TEXT("%s Invalid Comp."), __FUNCTIONW__))
+            if (ensureMsgf(IsValid(Comp), TEXT("%s Invalid Comp."), ANSI_TO_TCHAR(__FUNCTION__)))
             {
                 Comp->SetSimulatePhysics(Props.bSimulatePhysics);
                 Comp->BodyInstance.bEnableGravity = Props.bGravity;

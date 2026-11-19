@@ -30,7 +30,7 @@ UVFDynamicMeshComponent *UVFGeometryFunctions::GetVFDMComp(
 	if (World->IsGameWorld() && GetDefault<UVFGeometryDeveloperSettings>()->bUseVFDMCompsPool)
 	{
 		if (auto PoolSystem = World->GetSubsystem<UVFUObjsPoolWorldSubsystem>();
-			ensureMsgf(PoolSystem, TEXT("%s invalid PoolSystem."), __FUNCTIONW__))
+			ensureMsgf(PoolSystem, TEXT("%s invalid PoolSystem."), ANSI_TO_TCHAR(__FUNCTION__)))
 			Comp = PoolSystem->GetOrCreate<UVFDynamicMeshComponent>(Outer, Class);
 	}
 	else
@@ -55,7 +55,7 @@ bool UVFGeometryFunctions::ReturnVFDMComp(UVFDynamicMeshComponent *Comp)
 	check(World);
 
 	if (auto PoolSystem = World->GetSubsystem<UVFUObjsPoolWorldSubsystem>();
-		ensureMsgf(PoolSystem, TEXT("%s invalid PoolSystem."), __FUNCTIONW__))
+		ensureMsgf(PoolSystem, TEXT("%s invalid PoolSystem."), ANSI_TO_TCHAR(__FUNCTION__)))
 		return PoolSystem->Return(Comp);
 
 	return false;

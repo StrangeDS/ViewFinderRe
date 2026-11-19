@@ -23,7 +23,7 @@ void UVFPostProcessComponent::BeginPlay()
 	if (IsAnyRule() && !IsValid(PostProcess))
 	{
 		VF_LOG(Error, TEXT("%s %s has invalid PoseProcess."),
-			   *GetOwner()->GetActorLabel(), __FUNCTIONW__);
+			   *GetOwner()->GetActorLabel(), ANSI_TO_TCHAR(__FUNCTION__));
 	}
 	if (IsValid(PostProcess) &&
 		PostProcess->GetMaterial()->MaterialDomain != EMaterialDomain::MD_PostProcess)
@@ -53,28 +53,28 @@ bool UVFPostProcessComponent::IsAnyRule()
 void UVFPostProcessComponent::AddOrUpdateSceneCapturePostProcess(USceneCaptureComponent2D *SceneCapture)
 {
 	check(IsValid(SceneCapture));
-	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), __FUNCTIONW__);
+	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), ANSI_TO_TCHAR(__FUNCTION__));
 	SceneCapture->AddOrUpdateBlendable(PostProcess);
 }
 
 void UVFPostProcessComponent::RemoveSceneCapturePostProcess(USceneCaptureComponent2D *SceneCapture)
 {
 	check(IsValid(SceneCapture));
-	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), __FUNCTIONW__);
+	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), ANSI_TO_TCHAR(__FUNCTION__));
 	SceneCapture->RemoveBlendable(PostProcess);
 }
 
 void UVFPostProcessComponent::AddOrUpdateCameraPostProcess(UCameraComponent *Camera)
 {
 	check(IsValid(Camera));
-	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), __FUNCTIONW__);
+	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), ANSI_TO_TCHAR(__FUNCTION__));
 	Camera->AddOrUpdateBlendable(PostProcess);
 }
 
 void UVFPostProcessComponent::RemoveCameraPostProcess(UCameraComponent *Camera)
 {
 	check(IsValid(Camera));
-	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), __FUNCTIONW__);
+	ensureMsgf(IsValid(PostProcess), TEXT("%s invalid PostProcess."), ANSI_TO_TCHAR(__FUNCTION__));
 	Camera->RemoveBlendable(PostProcess);
 }
 
@@ -105,7 +105,7 @@ void UVFPostProcessComponent::SetStencilValueNext_Implementation(UPrimitiveCompo
 	}
 	default:
 	{
-		VF_LOG(Warning, TEXT("%s doesn't handle Rule(%i)."), __FUNCTIONW__, (int)Rule);
+		VF_LOG(Warning, TEXT("%s doesn't handle Rule(%i)."), ANSI_TO_TCHAR(__FUNCTION__), (int)Rule);
 		break;
 	}
 	}
@@ -130,7 +130,7 @@ int UVFPostProcessComponent::GetStencilValueNext_Implementation(int Stencil)
 	}
 	default:
 	{
-		VF_LOG(Warning, TEXT("%s doesn't handle Rule(%i)."), __FUNCTIONW__, (int)Rule);
+		VF_LOG(Warning, TEXT("%s doesn't handle Rule(%i)."), ANSI_TO_TCHAR(__FUNCTION__), (int)Rule);
 		return Stencil;
 	}
 	}

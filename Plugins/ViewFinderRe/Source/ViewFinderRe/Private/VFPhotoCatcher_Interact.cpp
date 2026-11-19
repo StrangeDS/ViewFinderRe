@@ -81,7 +81,7 @@ void AVFPhotoCatcher_Interact::LeaveFromPreview_Implementation()
 
 void AVFPhotoCatcher_Interact::AddPostProcessToPlayerCamera()
 {
-	if (!ensureMsgf(PlayerController, TEXT("%s invalid PlayerController."), __FUNCTIONW__))
+	if (!ensureMsgf(PlayerController, TEXT("%s invalid PlayerController."), ANSI_TO_TCHAR(__FUNCTION__)))
 		return;
 
 	if (IsValid(PlayerController->GetPawn()) && PostProcess->IsAnyRule())
@@ -95,7 +95,7 @@ void AVFPhotoCatcher_Interact::AddPostProcessToPlayerCamera()
 
 void AVFPhotoCatcher_Interact::RemovePostProcessFromPlayerCamera()
 {
-	if (!ensureMsgf(PlayerController, TEXT("%s invalid PlayerController."), __FUNCTIONW__))
+	if (!ensureMsgf(PlayerController, TEXT("%s invalid PlayerController."), ANSI_TO_TCHAR(__FUNCTION__)))
 		return;
 
 	if (IsValid(PlayerController->GetPawn()) && PostProcess->IsAnyRule())

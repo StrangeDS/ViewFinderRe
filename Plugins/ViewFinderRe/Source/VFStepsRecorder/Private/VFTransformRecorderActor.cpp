@@ -67,7 +67,7 @@ void AVFTransformRecorderActor::BeginPlay()
 
 	if (!GetStepsRecorder())
 	{
-		VF_LOG(Error, TEXT("%s invalid StepsRecorder."), __FUNCTIONW__);
+		VF_LOG(Error, TEXT("%s invalid StepsRecorder."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 
@@ -105,7 +105,7 @@ void AVFTransformRecorderActor::ReCollectComponents_Implementation()
 {
 	if (!IsValid(CompClassToCollect))
 	{
-		VF_LOG(Error, TEXT("%s invalid CompClassToCollect."), __FUNCTIONW__);
+		VF_LOG(Error, TEXT("%s invalid CompClassToCollect."), ANSI_TO_TCHAR(__FUNCTION__));
 		return;
 	}
 
@@ -170,7 +170,7 @@ void AVFTransformRecorderActor::TickForward_Implementation(float Time)
 		auto Comp = *It;
 		if (!IsValid(Comp))
 		{
-			VF_LOG(Warning, TEXT("%s: Comp is invalid."), __FUNCTIONW__);
+			VF_LOG(Warning, TEXT("%s: Comp is invalid."), ANSI_TO_TCHAR(__FUNCTION__));
 			It.RemoveCurrent();
 			continue;
 		}
@@ -203,7 +203,7 @@ void AVFTransformRecorderActor::TickBackward_Implementation(float Time)
 			auto Comp = Info.Component;
 			if (!CompInfoMap.Contains(Comp))
 			{
-				VF_LOG(Warning, TEXT("%s: fail to find Comp."), __FUNCTIONW__);
+				VF_LOG(Warning, TEXT("%s: fail to find Comp."), ANSI_TO_TCHAR(__FUNCTION__));
 				continue;
 			}
 			CompInfoMap[Comp] = Info;
@@ -222,7 +222,7 @@ void AVFTransformRecorderActor::TickBackward_Implementation(float Time)
 		auto &[Comp, Info] = *It;
 		if (!IsValid(Comp))
 		{
-			VF_LOG(Warning, TEXT("%s: Comp is invalid."), __FUNCTIONW__);
+			VF_LOG(Warning, TEXT("%s: Comp is invalid."), ANSI_TO_TCHAR(__FUNCTION__));
 			It.RemoveCurrent();
 			continue;
 		}

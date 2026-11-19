@@ -38,7 +38,7 @@ TArray<UPrimitiveComponent *> AVFPhotoCatcherPref::GetOverlapComps_Implementatio
 {
     if (GetWorld() && GetWorld()->WorldType != EWorldType::Editor)
     {
-        VF_LOG(Error, TEXT("%s must be called in editor."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s must be called in editor."), ANSI_TO_TCHAR(__FUNCTION__));
         return {};
     }
 
@@ -130,7 +130,7 @@ void AVFPhotoCatcherPref::PrefabricateAPhotoLevel()
         GetWorld()->GetSubsystem<ULevelInstanceSubsystem>();
     if (!LevelInstanceSubsystem)
     {
-        VF_LOG(Error, TEXT("%s invalid LevelInstanceSubsystem."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s invalid LevelInstanceSubsystem."), ANSI_TO_TCHAR(__FUNCTION__));
         return;
     }
 
@@ -230,7 +230,7 @@ void AVFPhotoCatcherPref::PrefabricateAPhotoLevel()
         ActorsToMove.Reset();
         GEditor->RedrawLevelEditingViewports();
 
-        VF_LOG(Error, TEXT("%s Fails: %s."), __FUNCTIONW__, *Reason);
+        VF_LOG(Error, TEXT("%s Fails: %s."), ANSI_TO_TCHAR(__FUNCTION__), *Reason);
 
         ClearTemporary();
     };
@@ -566,7 +566,7 @@ void AVFPhotoCatcherPref::UpdateMIC()
     {
         VF_LOG(Error,
                TEXT("%s invalid Assets. Select or Prefabricate first."),
-               __FUNCTIONW__);
+               ANSI_TO_TCHAR(__FUNCTION__));
         return;
     }
 
@@ -633,7 +633,7 @@ AVFPhoto2D *AVFPhotoCatcherPref::TakeAPhoto_Implementation()
 {
     if (GEngine && !GEngine->IsEditor())
     {
-        VF_LOG(Error, TEXT("%s should only call in editor and not runtime."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s should only call in editor and not runtime."), ANSI_TO_TCHAR(__FUNCTION__));
         return nullptr;
     }
 

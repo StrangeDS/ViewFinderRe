@@ -79,7 +79,7 @@ void UVFTimeRewindComponent::BeginPlay()
 
     if (!GetStepsRecorder())
     {
-        VF_LOG(Error, TEXT("%s: invalid StepsRecorder."), __FUNCTIONW__);
+        VF_LOG(Error, TEXT("%s: invalid StepsRecorder."), ANSI_TO_TCHAR(__FUNCTION__));
         return;
     }
     Steps.Reserve(UVFStepsRecorderWorldSubsystem::GetSizeRecommended());

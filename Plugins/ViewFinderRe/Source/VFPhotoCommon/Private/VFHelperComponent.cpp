@@ -102,7 +102,7 @@ bool UVFHelperComponent::NotifyDelegate(UObject *Sender, const FVFHelperDelegate
 		break;
 	case FVFHelperDelegateType::MAX:
 	default:
-		VF_LOG(Warning, TEXT("%s don't handle."), __FUNCTIONW__);
+		VF_LOG(Warning, TEXT("%s don't handle."), ANSI_TO_TCHAR(__FUNCTION__));
 		return false;
 	}
 	return true;

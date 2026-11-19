@@ -219,7 +219,7 @@ UDynamicMesh *UVFGSGeometryScriptNative::
     FStaticMeshLODResourcesToDynamicMesh Converter;
     bool Result = Converter.Convert(LODResources, ConvertOptions, NewMesh);
     if (!Result)
-        VF_LOG(Warning, TEXT("%s may Get something wrong at Converter."), __FUNCTIONW__);
+        VF_LOG(Warning, TEXT("%s may Get something wrong at Converter."), ANSI_TO_TCHAR(__FUNCTION__));
 
     ToDynamicMesh->SetMesh(MoveTemp(NewMesh));
     return ToDynamicMesh;
@@ -293,7 +293,7 @@ UDynamicMesh *UVFGSGeometryScriptNative::
 
     // bSuccess is often false, but it doesn't actually affect the result.
     // if (!bSuccess)
-    // 	VF_LOG(Warning, TEXT("%s may Get something wrong at ProcessMesh."), __FUNCTIONW__);
+    // 	VF_LOG(Warning, TEXT("%s may Get something wrong at ProcessMesh."), ANSI_TO_TCHAR(__FUNCTION__));
 
     // Inverse Transform.
     MeshTransforms::ApplyTransformInverse(NewResultMesh, (FTransformSRT3d)TargetTransform, true);
@@ -341,7 +341,7 @@ UDynamicMesh *UVFGSGeometryScriptNative::
 		NewBoundaryEdges = MoveTemp(Union.CreatedBoundaryEdges); }, EDynamicMeshChangeType::GeneralEdit, EDynamicMeshAttributeChangeFlags::Unknown, false);
 
     if (!bSuccess)
-        VF_LOG(Warning, TEXT("%s fails to EditMesh."), __FUNCTIONW__);
+        VF_LOG(Warning, TEXT("%s fails to EditMesh."), ANSI_TO_TCHAR(__FUNCTION__));
 
     if (NewBoundaryEdges.Num() > 0 && Options.bFillHoles)
     {
@@ -542,7 +542,7 @@ UDynamicMesh *UVFGSGeometryScriptNative::
     }
 
     if (!bSuccess)
-        VF_LOG(Warning, TEXT("%s doesn't success."), __FUNCTIONW__);
+        VF_LOG(Warning, TEXT("%s doesn't success."), ANSI_TO_TCHAR(__FUNCTION__));
 
     // transform mesh to world
     if (bSuccess && bTransformToWorld)
