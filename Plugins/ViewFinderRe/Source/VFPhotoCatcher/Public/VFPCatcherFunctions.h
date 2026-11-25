@@ -46,6 +46,16 @@ public:
 		UPARAM(ref) const TArray<UVFDynamicMeshComponent *> &Components,
 		UPARAM(ref) TArray<UVFDynamicMeshComponent *> &CopiedComps,
 		bool bRetainHierarchy = true);
+
+	/// @brief With Settings, filter component types.
+	/// @param bRegenerateFilter Whether to regenerate the filter's class types
+	/// @param bRegenerateFilterInstance Whether to regenerate the filter instance
+	/// @return Filtered components
+	UFUNCTION(BlueprintCallable, Category = "ViewFinder")
+	static TArray<UPrimitiveComponent *> FilterClassTypes(
+		const TArray<UPrimitiveComponent *> &Components,
+		bool bRegenerateFilter = false,
+		bool bRegenerateFilterInstance = false);
 };
 
 template <typename T>

@@ -78,9 +78,11 @@ void AVFPhoto3D::PlaceDown()
 		ViewFrustumRecorder,
 		ViewFrustumRecorder->GetComponentToWorld(),
 		ObjectTypesToOverlap,
-		UPrimitiveComponent::StaticClass(),
+		nullptr,
 		ActorsToIgnore,
 		OverlapComps);
+
+	OverlapComps = UVFPCatcherFunctions::FilterClassTypes(OverlapComps);
 
 	// Find Helpers of VFDynamicComps of external scene
 	TArray<UVFHelperComponent *> HelpersPlaced;

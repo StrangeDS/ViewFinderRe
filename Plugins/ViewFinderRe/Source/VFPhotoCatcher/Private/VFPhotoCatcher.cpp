@@ -156,10 +156,11 @@ TArray<UPrimitiveComponent *> AVFPhotoCatcher::GetOverlapComps_Implementation()
 		ViewFrustum,
 		ViewFrustum->GetComponentToWorld(),
 		ObjectTypesToOverlap,
-		UPrimitiveComponent::StaticClass(),
+		nullptr,
 		ActorsToIgnore,
 		OverlapComps);
 
+	OverlapComps = UVFPCatcherFunctions::FilterClassTypes(OverlapComps);
 	return OverlapComps;
 }
 

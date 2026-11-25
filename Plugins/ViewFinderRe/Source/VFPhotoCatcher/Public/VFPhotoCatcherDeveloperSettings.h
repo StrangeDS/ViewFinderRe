@@ -4,11 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "VFDeveloperSettingsCommon.h"
+#include "VFCompsFilterInterface.h"
 #include "VFPhotoCatcherDeveloperSettings.generated.h"
 
 UCLASS(Config = ViewFinderReSettings, defaultconfig,
 	   autoExpandCategories =
-		   ("Settings", "Settings|PlaneActor"))
+		   ("Settings", "Settings|PlaneActor", "Settings|CompsFilter"))
 class VFPHOTOCATCHER_API UVFPhotoCatcherDeveloperSettings : public UVFDeveloperSettingsCommon
 {
 	GENERATED_BODY()
@@ -16,6 +17,11 @@ class VFPHOTOCATCHER_API UVFPhotoCatcherDeveloperSettings : public UVFDeveloperS
 public:
 	UVFPhotoCatcherDeveloperSettings(
 		const FObjectInitializer &ObjectInitializer = FObjectInitializer::Get()) {};
+
+#if WITH_EDITOR
+	virtual void PostEditChangeProperty(
+		struct FPropertyChangedEvent &PropertyChangedEvent) override;
+#endif
 
 public:
 	// Whether to generate a PlaneActor
@@ -34,4 +40,21 @@ public:
 			  meta = (EditCondition = "bGeneratePlaneActor && bPlaneActorCommonRate",
 					  UIMin = 0.1f, UIMax = 1.1f))
 	float PlaneActorDistanceRate = 0.8f;
+
+	// Config for components' filtering
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly,
+			  Category = "Settings|CompsFilter")
+	FVFCompsFilterWithClassConfig FilterConfig;
+
+	// Class to filter
+	UPROPERTY(Config, EditAnywhere, BlueprintReadOnly,
+			  meta = (MustImplement = "/Script/VFPhotoCatcher.VFCompsFilterInterface"),
+			  Category = "Settings|CompsFilter")
+	TSubclassOf<UObject> FilterClass = UVFCompsFilterWithClass::StaticClass();
+
+	// filter instance, transient
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Transient,
+			  meta = (MustImplement = "/Script/VFPhotoCatcher.VFCompsFilterInterface"),
+			  Category = "Settings|CompsFilter")
+	TObjectPtr<UObject> Filter;
 };

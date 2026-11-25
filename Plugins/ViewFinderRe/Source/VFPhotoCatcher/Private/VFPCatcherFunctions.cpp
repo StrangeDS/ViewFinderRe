@@ -3,10 +3,11 @@
 #include "VFPCatcherFunctions.h"
 
 #include "Engine/World.h"
-#include "LandscapeProxy.h"
 
 #include "VFDynamicMeshComponent.h"
 #include "VFGeometryFunctions.h"
+#include "VFPhotoCatcherDeveloperSettings.h"
+#include "VFCompsFilterInterface.h"
 
 static USceneComponent *GetComponentByName(AActor *Actor, const FName &Name)
 {
@@ -129,7 +130,6 @@ TArray<UVFDynamicMeshComponent *> UVFPCatcherFunctions::CheckVFDMComps(
 	for (UPrimitiveComponent *Component : Components)
 	{
 		AActor *Actor = Component->GetOwner();
-        if (Actor->IsA<ALandscapeProxy>()) continue;
 
 		auto hasVFDMComp = Actor->GetComponentByClass<UVFDynamicMeshComponent>();
 		if (IsValid(hasVFDMComp))
@@ -214,4 +214,35 @@ TArray<AActor *> UVFPCatcherFunctions::CopyActorsFromVFDMComps(
 	}
 
 	return Result;
+}
+
+TArray<UPrimitiveComponent *> UVFPCatcherFunctions::FilterClassTypes(
+	const TArray<UPrimitiveComponent *> &Components,
+	bool bRegenerateFilter,
+	bool bRegenerateFilterInstance)
+{
+	auto Settings = GetDefault<UVFPhotoCatcherDeveloperSettings>();
+	if (!IsValid(Settings->Filter) || bRegenerateFilterInstance)
+	{
+		/*
+		Create an instance and attach it to DeveloperSettings.
+		This instance will persist until the game ends.
+		If it is PlayInEditor, it will persist until the editor is closed,
+		and multiple PIE clients will share it.
+		You can refresh the Filter by using bRegenerateFilter
+		*/
+		auto SettingsMutable = GetMutableDefault<UVFPhotoCatcherDeveloperSettings>();
+		SettingsMutable->Filter =
+			NewObject<UObject>(GetTransientPackage(), SettingsMutable->FilterClass);
+	}
+
+	if (ensureMsgf(IsValid(Settings->Filter), TEXT("Invalid Filter instance.")))
+	{
+		if (bRegenerateFilter)
+			IVFCompsFilterInterface::Execute_Reinitialize(Settings->Filter);
+
+		return IVFCompsFilterInterface::Execute_FilterComps(Settings->Filter, Components);
+	}
+
+	return Components;
 }
